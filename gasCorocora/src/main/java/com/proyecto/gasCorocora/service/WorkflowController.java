@@ -25,6 +25,36 @@ public class WorkflowController {
         return workflowService.startProcess(variables);
     }
 
+
+    // Endpoint del mensaje by JOSE BARRETO
+    @PostMapping("/message")
+    public Map<String,Object> message(
+        @RequestBody Map<String,Object> body
+    ){
+
+        String messageName =
+            (String) body.get("messageName");
+
+        String idContrato =
+            (String) body.get("idContrato");
+
+
+        workflowService.correlateMessage(
+            messageName,
+            idContrato
+        );
+
+
+        return Map.of(
+            "message",
+            "Evento enviado",
+            "tipo",
+            messageName
+        );
+    }
+
+
+
     @GetMapping("/{processInstanceId}")
     public Map<String, Object> describe(@PathVariable String processInstanceId) {
         return workflowService.describe(processInstanceId);
@@ -45,4 +75,10 @@ public class WorkflowController {
                                         @RequestBody(required = false) Map<String, Object> variables) {
         return workflowService.completeCurrentTask(processInstanceId, variables);
     }
+
+
+
+
+
+
 }
